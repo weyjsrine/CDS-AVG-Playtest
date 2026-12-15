@@ -1,0 +1,17 @@
+{
+  "metal_menu": {
+    "name": "金属板菜单",
+    "image": "metal_menu",
+    "description": ""
+  },
+  "wood_menu": {
+    "name": "木牌小菜单",
+    "image": "wood_menu",
+    "description": ""
+  },
+  "Composition-1": {
+    "name": "Composition Minus One",
+    "image": "Composition-1",
+    "description": ""
+  }
+}
