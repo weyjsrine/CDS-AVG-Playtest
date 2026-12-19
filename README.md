@@ -1,9 +1,9 @@
-# CDS AVG v0.11 Public
+# Countdown on the Strings — Cafe Demo v0.12
 
-Mystery Plus Cafe 独立公开试玩包。游戏入口为本目录的 `index.html`，请通过 HTTP 启动。
+M+ 咖啡馆公开试玩版 · 阶段性完成 / 开发冻结（2026-12-19）。
 
-在解压后与 index.html 同一目录打开终端，Windows 运行 `py -3 -m http.server 8000 --bind 127.0.0.1`。macOS 或 Linux 可运行 `python3 -m http.server 8000 --bind 127.0.0.1`。再打开 http://127.0.0.1:8000/。无需安装游戏依赖或登录 ChatGPT。
+在线试玩：https://weyjsrine.github.io/CDS-AVG-Playtest/
 
-左键、空格或回车推进阅读，鼠标点击选项，H 隐藏或恢复界面，Esc 关闭弹窗，F 请求全屏。游戏含完整原版剧情与调查结算。公开包只提供玩家界面。
+独立运行：解压后在 index.html 所在目录执行 `python3 -m http.server 8000 --bind 127.0.0.1`，浏览器打开 http://127.0.0.1:8000/（不可直接双击 HTML）。无需联网、安装依赖或 ChatGPT Sites。
 
-静态托管可使用本目录作为站点根目录，包含 index.html、assets、data 与 src。资源使用相对路径，能够放在站点的子目录。本次未执行线上发布。
+点击开始游戏。左键、空格、回车推进；点击选项选择分支；H / 右键隐藏或恢复界面；F 全屏（浏览器支持时）。游戏无存读档。

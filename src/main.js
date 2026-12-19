@@ -44,6 +44,7 @@ async function initialize(){
     prefs={...db.config.defaults}
     document.querySelector('[data-do=start] span').textContent='开始游戏'
     document.querySelectorAll('[data-art]').forEach(img=>img.src=db.images.get(img.dataset.art).src)
+    $('recapText').textContent=db.recap.trim()
     fit(db.config);settings();title()
   }catch(error){
     document.querySelector('[data-do=start] span').textContent='载入失败'
@@ -263,7 +264,7 @@ function action(key){
   if(key==='sound'){prefs.sound=!prefs.sound;settings()}
   sound(key==='start'?'choice':'menu')
   switch(key){
-    case 'start':start();break
+    case 'start':if(db.nodeRecap){start();break}setMode('recap');document.querySelector('[data-do=continue]').focus();break
     case 'continue':if(mode==='recap'){if(game){setMode('game');run()}else start()}break
     case 'fullscreen':fullscreen();break
     case 'auto':

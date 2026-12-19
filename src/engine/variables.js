@@ -38,3 +38,10 @@ export function validateCondition(c,vars,check){
   }
 }
 
+export function formatCondition(c){
+  if(!c)return '始终'
+  if(c.all)return '('+c.all.map(formatCondition).join(' 且 ')+')'
+  if(c.any)return '('+c.any.map(formatCondition).join(' 或 ')+')'
+  if(c.not)return '非 ('+formatCondition(c.not)+')'
+  return c.key+' '+c.op+' '+JSON.stringify(c.value)
+}

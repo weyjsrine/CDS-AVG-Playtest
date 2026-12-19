@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CDS AVG Prototype v0.11 Public · M+ 咖啡馆</title>
+<title>CDS AVG Prototype v0.1 · M+ 咖啡馆</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="src/ui/theme.css">
 </head>
@@ -25,7 +25,7 @@
 <symbol id="home" viewBox="0 0 24 24"><path d="M1 11 12 2l11 9M5 8v13h5v-7h4v7h5V8"/></symbol>
 <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .5 6M4 4v6h6"/></symbol>
 </defs></svg>
-<main id="stage">
+<main id="stage" data-mode="title">
   <div id="world">
     <div id="land"></div><div id="actors"></div>
     <div id="detail" hidden><img alt=""><div></div></div>
@@ -40,7 +40,8 @@
       <button class="menu primary" data-do="start"><span>正在载入…</span></button>
       <button class="menu" data-do="settings"><span>设　置</span></button>
     </div>
-    <small>PROTOTYPE　v0.11</small>
+    <small>PROTOTYPE　v0.12</small>
+    <small class="development-note">开发中版本，正式版可能更差</small>
     <div class="cornerTools">
       <button data-do="sound" title="切换音效" aria-label="切换音效"><svg><use href="#speakerIcon"/></svg></button>
       <button data-do="fullscreen" title="全屏 F" aria-label="全屏"><svg><use href="#expand"/></svg></button>

@@ -1,24 +1,77 @@
 {
   "owner": {
-    "name": "咖啡馆老板", "default": "fold", "position": "right",
-    "scale": 0.955, "y": 1, "anchor": [0.5, 1], "flip": false,
-    "poses": {"fold": "owner_fold", "think": "owner_think", "cup": "owner_cup", "cloth": "owner_cloth"}
+    "name": "咖啡馆老板",
+    "default": "normal",
+    "position": "right",
+    "scale": 0.955,
+    "y": 1,
+    "anchor": [
+      0.5,
+      1
+    ],
+    "flip": false,
+    "poses": {
+      "think": "Vincent_Think",
+      "mop": "Vincent_Mop",
+      "normal": "Vincent_Normal",
+      "agree": "Vincent_Agree",
+      "memory": "Vincent_Memory"
+    }
   },
   "girl": {
-    "name": "女招待", "default": "idle", "position": "left",
-    "scale": 0.91, "y": 1, "anchor": [0.5, 1], "flip": false,
-    "poses": {"idle": "girl_idle", "broom": "girl_broom", "notes": "girl_notes", "tray": "girl_tray"}
+    "name": "女招待",
+    "default": "normal",
+    "position": "left",
+    "scale": 0.91,
+    "y": 1,
+    "anchor": [
+      0.5,
+      1
+    ],
+    "flip": false,
+    "poses": {
+      "mop": "Lucienne_Mop",
+      "normal": "Lucienne_Normal",
+      "order": "Lucienne_Order",
+      "coffee": "Lucienne_Coffee",
+      "memory": "Lucienne_Memory"
+    }
   },
-  "lucienne": {"name": "露西安"},
-  "passerby": {"name": "路人"},
-  "me": {"name": "我"},
-  "thought": {"name": "心声", "thought": true},
-  "vincent": {"name": "文森特"},
-  "gramophone": {"name": "留声机"},
-  "steady_man": {"name": "看起来稳重的男人"},
-  "crossed_legs_man": {"name": "翘着二郎腿的男人"},
-  "uncrossed_legs_man": {"name": "放下了二郎腿的男人"},
-  "unsteady_man": {"name": "看起来不再稳重的男人"},
-  "bald_middle_aged_guest": {"name": "严肃的秃头中年"},
-  "fashionable_young_guest": {"name": "时尚的年轻人"}
+  "lucienne": {
+    "name": "露西安"
+  },
+  "passerby": {
+    "name": "路人"
+  },
+  "me": {
+    "name": "我"
+  },
+  "thought": {
+    "name": "心声",
+    "thought": true
+  },
+  "vincent": {
+    "name": "文森特"
+  },
+  "gramophone": {
+    "name": "留声机"
+  },
+  "steady_man": {
+    "name": "看起来稳重的男人"
+  },
+  "crossed_legs_man": {
+    "name": "翘着二郎腿的男人"
+  },
+  "uncrossed_legs_man": {
+    "name": "放下了二郎腿的男人"
+  },
+  "unsteady_man": {
+    "name": "看起来不再稳重的男人"
+  },
+  "bald_middle_aged_guest": {
+    "name": "严肃的秃头中年"
+  },
+  "fashionable_young_guest": {
+    "name": "时尚的年轻人"
+  }
 }

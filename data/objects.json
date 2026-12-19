@@ -13,5 +13,15 @@
     "name": "Composition Minus One",
     "image": "Composition-1",
     "description": ""
+  },
+  "Metal_Menu": {
+    "name": "金属板菜单",
+    "image": "metal_menu",
+    "description": ""
+  },
+  "Wood_Menu": {
+    "name": "木牌小菜单",
+    "image": "wood_menu",
+    "description": ""
   }
 }

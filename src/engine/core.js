@@ -3,6 +3,7 @@ import {compatible,matches} from './variables.js'
 // Pure state machine. The renderer owns page boundaries, clocks and input.
 export const commands = 'say narrate background show hide pose portrait choice jump set if inspect item hide_item transition wait end'.split(' ')
 export const opOf = step => commands.find(k=>Object.hasOwn(step,k))
+export const copy = value => JSON.parse(JSON.stringify(value))
 
 export function actor(db,id,step={},previous) {
   const c=db.characters[id]
@@ -42,9 +43,11 @@ function applyPortrait(db,cast,step){
 }
 
 export class Game {
-  constructor(db) {
+  constructor(db,state) {
     this.db=db
-    this.s={node:db.start,index:0,vars:{...db.variables},bg:db.config.titleBackground,cast:{},item:null}
+    this.changes=[]
+    this.lastCondition=null
+    this.s=state || {node:db.start,index:0,vars:{...db.variables},bg:db.config.titleBackground,cast:{},item:null}
   }
   go(id) { this.s.node=id; this.s.index=0 }
   options(){return this.gate.step.options.filter(o=>matches(this.s.vars,o.when))}
@@ -62,22 +65,26 @@ export class Game {
     const before=this.s.vars[key]
     if(before===value)return
     this.s.vars[key]=value
+    this.changes.push({key,before,value,source})
+    if(this.changes.length>50)this.changes.shift()
   }
   choose(target) {
     if(this.gate?.op!=='choice'||!target||!this.options().some(o=>o.target===target)) throw Error('选择不可用')
     this.go(target)
     return this.next()
   }
-  next() {
+  next(onEntry) {
     const s=this.s
     for(let n=0;n<4096;n++){
       const node=this.db.nodes.get(s.node)
+      if(!s.index && onEntry) onEntry(s)
       const index=s.index++, step=node.steps[index], op=opOf(step), value=step[op]
       const stop=()=>this.gate={op,step,index,node:s.node,file:node.file}
       switch(op){
         case 'jump': this.go(value); break
         case 'if': {
           const result=matches(s.vars,value)
+          this.lastCondition={condition:value,result,source:this.location(index)}
           this.go(result?step.then:step.else);break
         }
         case 'set':

@@ -14,6 +14,7 @@ export async function load(onTitle){
   const files=await parseStory(read,chars,assets,'M+咖啡馆.md')
   const db=compile(config,chars,assets,files,objects)
   db.nodeRecap=db.nodes.get(db.start).title==='前情提要'
+  db.recap=db.nodeRecap?"":await read("data/前情提要.md")
   for(const id of ["ui_emblem","ui_title"])if(!assets[id])throw Error("data/assets.json · 缺少 "+id)
   // Keep decoded images alive so changing a pose never shows an empty sprite.
   db.images=new Map()
